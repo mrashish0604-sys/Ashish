@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Theme · For Anjali</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #1a0f1a 0%, #2e1b2e 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      overflow-x: hidden;
+    }
+
+    /* main container */
+    .love-container {
+      width: 100%;
+      max-width: 800px;
+      background: rgba(255, 240, 245, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 3rem 3rem 2rem 2rem;
+      padding: 2rem 1.5rem 2.5rem;
+      box-shadow: 0 30px 40px -15px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(255, 182, 193, 0.15);
+      border: 1px solid rgba(255, 200, 220, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    /* LOCK SCREEN */
+    .lock-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .lock-screen.hidden {
+      display: none;
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+    }
+
+    .lock-title {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #ffb6c1;
+      text-shadow: 0 0 15px #ff3366, 0 0 30px #ff6699;
+      letter-spacing: 2px;
+    }
+
+    .password-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .password-input {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      font-size: 1.3rem;
+      text-align: center;
+      background: rgba(10, 5, 10, 0.7);
+      border: 2px solid #ff4d6d;
+      border-radius: 60px;
+      color: #fff0f5;
+      outline: none;
+      letter-spacing: 2px;
+      font-weight: 500;
+      box-shadow: 0 0 15px #ff3366aa;
+    }
+
+    .password-input::placeholder {
+      color: #ffb6c1aa;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    .password-input:focus {
+      border-color: #ff99aa;
+      box-shadow: 0 0 25px #ff4d6d, 0 0 10px #ff1e4d;
+    }
+
+    .lock-btn {
+      background: radial-gradient(circle at 30% 20%, #ff8a9f, #d41e5c);
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 3rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1a0b1a;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px #b3003b, 0 0 20px #ff99aa;
+      transition: 0.2s;
+      text-transform: uppercase;
+    }
+
+    .lock-btn:hover {
+      transform: scale(1.02);
+      background: radial-gradient(circle at 30% 20%, #ffa5b9, #e62e6b);
+      box-shadow: 0 12px 25px #cc0044, 0 0 35px #ffb6c1;
+    }
+
+    .error-msg {
+      color: #ff99aa;
+      font-size: 1rem;
+      font-weight: 400;
+      min-height: 1.5rem;
+      text-shadow: 0 0 8px red;
+    }
+
+    /* MAIN CONTENT (after unlock) */
+    .love-content {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.8rem;
+      animation: fadeIn 1s ease;
+    }
+
+    .love-content.unlocked {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .message-box {
+      background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+      padding: 1.5rem 2.5rem;
+      border-radius: 60px 60px 60px 20px;
+      box-shadow: 0 15px 30px #2e0b1e, 0 0 0 3px #ffb6c1, 0 0 30px #ff4d6d;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #b3003b;
+      text-align: center;
+      letter-spacing: 1px;
+      animation: floatBox 2s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatBox {
+      0% { transform: translateY(0px) scale(1); box-shadow: 0 15px 30px #2e0b1e, 0 0 0 3px #ffb6c1, 0 0 25px #ff4d6d; }
+      100% { transform: translateY(-8px) scale(1.02); box-shadow: 0 25px 40px #3d0e23, 0 0 0 5px #ff8a9f, 0 0 45px #ff3366; }
+    }
+
+    .message-box span {
+      display: inline-block;
+      animation: wink 1.8s infinite;
+    }
+
+    @keyframes wink {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); text-shadow: 0 0 20px red; }
+    }
+
+    /* heart button */
+    .heart-btn {
+      background: none;
+      border: none;
+      font-size: 5.5rem;
+      line-height: 1;
+      cursor: pointer;
+      filter: drop-shadow(0 0 15px #ff1e4d) drop-shadow(0 0 30px #ff6699);
+      transition: 0.2s;
+      animation: heartBeat 1.4s infinite ease-in-out;
+      transform-origin: center;
+    }
+
+    .heart-btn:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 25px #ff0066) drop-shadow(0 0 50px #ff99aa);
+    }
+
+    @keyframes heartBeat {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.15); }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    /* rose petals container */
+    .petals-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      background: radial-gradient(circle at 30% 30%, #ff99aa, #d41e5c);
+      border-radius: 80% 0 80% 0;
+      opacity: 0.8;
+      box-shadow: 0 0 20px #ff3366;
+      animation: fall linear forwards;
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg) scale(0.6); opacity: 0.2; }
+    }
+
+    /* boy with rose animation area */
+    .boy-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.5rem;
+      gap: 0.5rem;
+      animation: boyAppear 1s ease-out;
+    }
+
+    @keyframes boyAppear {
+      0% { opacity: 0; transform: scale(0.7) translateY(30px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .boy-figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      filter: drop-shadow(0 10px 15px #33001a);
+    }
+
+    .boy-head {
+      font-size: 4.5rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 10px #ffb6c1);
+      animation: nod 2s infinite alternate;
+    }
+
+    @keyframes nod {
+      0% { transform: rotate(-3deg) translateY(0); }
+      100% { transform: rotate(3deg) translateY(-5px); }
+    }
+
+    .boy-body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #2d1b2d;
+      border-radius: 40px 40px 20px 20px;
+      padding: 0.5rem 1.5rem 0.8rem;
+      margin-top: -0.5rem;
+      border: 2px solid #ff8a9f;
+      box-shadow: 0 0 20px #ff4d6d;
+      font-size: 2.2rem;
+      color: #ffd9e0;
+      font-weight: 700;
+      letter-spacing: 3px;
+      gap: 0.6rem;
+    }
+
+    .shirt-name {
+      color: #ffb6c1;
+      text-shadow: 0 0 10px #ff1e4d, 0 0 20px #ff0066;
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: #1f0e1f;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      border: 1px solid #ff4d6d;
+    }
+
+    .rose-in-hand {
+      font-size: 2.8rem;
+      transform: rotate(15deg);
+      filter: drop-shadow(0 0 12px #ff3366);
+      animation: wave 2s infinite alternate;
+    }
+
+    @keyframes wave {
+      0% { transform: rotate(5deg) translateX(0); }
+      100% { transform: rotate(20deg) translateX(8px); }
+    }
+
+    /* kiss & final words */
+    .kiss-msg {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #ffe4ec;
+      text-align: center;
+      background: rgba(255, 20, 60, 0.2);
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      backdrop-filter: blur(8px);
+      border: 1px solid #ff8a9f;
+      box-shadow: 0 0 25px #ff4d6d;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.8rem;
+      animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.6); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .kiss-msg span {
+      font-size: 2.2rem;
+      display: inline-block;
+      animation: kissAnim 1.2s infinite;
+    }
+
+    @keyframes kissAnim {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px pink); }
+      50% { transform: scale(1.3); filter: drop-shadow(0 0 20px red); }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .love-container { padding: 1.5rem 0.8rem; }
+      .message-box { font-size: 1.4rem; padding: 1rem 1.2rem; }
+      .heart-btn { font-size: 4rem; }
+      .boy-head { font-size: 3.2rem; }
+      .boy-body { font-size: 1.5rem; padding: 0.3rem 1rem 0.5rem; }
+      .shirt-name { font-size: 1.3rem; }
+      .kiss-msg { font-size: 1.3rem; padding: 0.6rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PETALS CONTAINER (fixed, will be filled by JS) -->
+  <div class="petals-container" id="petalsContainer"></div>
+
+  <div class="love-container">
+    <!-- LOCK SCREEN -->
+    <div class="lock-screen" id="lockScreen">
+      <div class="lock-title">🔐 29 MARCH 🔐</div>
+      <div class="password-box">
+        <input type="text" class="password-input" id="passwordInput" placeholder="ENTER PASSWORD..." autocomplete="off" inputmode="numeric">
+        <button class="lock-btn" id="unlockBtn">UNLOCK ❤️</button>
+        <div class="error-msg" id="errorMsg"></div>
+      </div>
+    </div>
+
+    <!-- MAIN LOVE CONTENT (hidden until unlock) -->
+    <div class="love-content" id="loveContent">
+      <!-- animated box with message -->
+      <div class="message-box">
+        I love you darling <span>💖</span>
+      </div>
+
+      <!-- heart button (press to trigger petals + boy) -->
+      <button class="heart-btn" id="heartBtn" aria-label="Press heart for magic">❤️</button>
+
+      <!-- boy with rose & shirt name (appears after heart press) -->
+      <div class="boy-area" id="boyArea" style="display: none;">
+        <div class="boy-figure">
+          <div class="boy-head">🧑‍🦱</div>
+          <div class="boy-body">
+            <span class="shirt-name">ASHISH</span>
+            <span class="rose-in-hand">🌹</span>
+          </div>
+        </div>
+        <!-- kiss & final message -->
+        <div class="kiss-msg" id="kissMsg">
+          <span>😘</span> I love you soo much my world Anjali <span>💋</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // PASSWORD = "29MARCH" (as requested: 29MARCH)
+      const CORRECT_PASSWORD = "29MARCH";
+
+      // DOM elements
+      const lockScreen = document.getElementById('lockScreen');
+      const loveContent = document.getElementById('loveContent');
+      const passwordInput = document.getElementById('passwordInput');
+      const unlockBtn = document.getElementById('unlockBtn');
+      const errorMsg = document.getElementById('errorMsg');
+      const heartBtn = document.getElementById('heartBtn');
+      const boyArea = document.getElementById('boyArea');
+      const kissMsg = document.getElementById('kissMsg');
+      const petalsContainer = document.getElementById('petalsContainer');
+
+      // State to prevent multiple petal animations overlapping (optional but nice)
+      let petalsActive = false;
+
+      // ---- UNLOCK LOGIC ----
+      function unlock() {
+        const entered = passwordInput.value.trim();
+        if (entered === CORRECT_PASSWORD) {
+          // correct password
+          lockScreen.classList.add('hidden');
+          loveContent.classList.add('unlocked');
+          errorMsg.textContent = '';
+          // optional: clear input
+          passwordInput.value = '';
+        } else {
+          errorMsg.textContent = '❌ Wrong password! Hint: 29 MARCH';
+          passwordInput.style.borderColor = '#ff0000';
+          setTimeout(() => {
+            passwordInput.style.borderColor = '#ff4d6d';
+          }, 300);
+        }
+      }
+
+      unlockBtn.addEventListener('click', unlock);
+      passwordInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') unlock();
+      });
+
+      // ---- PETAL GENERATOR (pink & red rose petals) ----
+      function createPetal() {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+
+        // random size between 18px and 40px
+        const size = Math.random() * 22 + 18;
+        petal.style.width = size + 'px';
+        petal.style.height = size + 'px';
+
+        // random position left 0-100%
+        const leftPos = Math.random() * 100;
+        petal.style.left = leftPos + '%';
+
+        // random animation duration 3s to 7s
+        const duration = Math.random() * 4 + 3;
+        petal.style.animationDuration = duration + 's';
+
+        // random delay up to 0.5s
+        petal.style.animationDelay = Math.random() * 0.5 + 's';
+
+        // random color: pink to red variations
+        const colors = [
+          'radial-gradient(circle at 30% 30%, #ffb3c6, #d41e5c)',
+          'radial-gradient(circle at 30% 30%, #ff99aa, #b3003b)',
+          'radial-gradient(circle at 30% 30%, #ffc0cb, #e62e6b)',
+          'radial-gradient(circle at 30% 30%, #ff8a9f, #a10035)',
+          'radial-gradient(circle at 30% 30%, #ffb6c1, #c41e3a)'
+        ];
+        petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+        // random rotation at start
+        const startRot = Math.random() * 360;
+        petal.style.transform = `rotate(${startRot}deg)`;
+
+        // add to container
+        petalsContainer.appendChild(petal);
+
+        // remove petal after animation ends (to keep DOM clean)
+        setTimeout(() => {
+          if (petal.parentNode) petal.remove();
+        }, duration * 1000 + 200);
+      }
+
+      // ---- TRIGGER PETALS (pink & red rose petals) ----
+      function startPetals() {
+        // create 70 petals (nice burst)
+        for (let i = 0; i < 70; i++) {
+          // slight delay between petals for natural effect
+          setTimeout(() => {
+            createPetal();
+          }, i * 30); // 30ms apart
+        }
+      }
+
+      // ---- HEART BUTTON PRESS ----
+      heartBtn.addEventListener('click', function() {
+        // 1. show boy area (if hidden)
+        if (boyArea.style.display === 'none' || boyArea.style.display === '') {
+          boyArea.style.display = 'flex';
+          // small pop animation on kiss msg
+          kissMsg.style.animation = 'popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+        }
+
+        // 2. generate petals (pink & red rose petals)
+        startPetals();
+
+        // 3. optional: add extra kiss animation to the kiss msg
+        // (already there in CSS, but can re-trigger)
+        kissMsg.style.animation = 'none';
+        setTimeout(() => {
+          kissMsg.style.animation = 'popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+        }, 20);
+
+        // 4. animate boy rose hand (already via CSS wave, but can add slight bounce)
+        const rose = document.querySelector('.rose-in-hand');
+        if (rose) {
+          rose.style.animation = 'none';
+          setTimeout(() => {
+            rose.style.animation = 'wave 2s infinite alternate';
+          }, 20);
+        }
+      });
+
+      // (optional) pre-load boy area but hidden; it's already hidden with display: none
+      // but we ensure it's hidden initially.
+      boyArea.style.display = 'none';
+
+      // (optional) make sure kiss message has correct content
+      // we already set it in HTML.
+
+      // ----- EXTRA: if user presses heart again, we don't want infinite boy area toggling
+      // but it's fine: pressing heart again will create more petals and keep boy area visible.
+      // Also we ensure that if boy area is visible, clicking heart only adds petals.
+      // That's already handled by the if condition.
+
+      // ----- FIX: password input only numbers? but 29MARCH has letters, so fine.
+      // (no restrictions)
+
+      // ----- ADDITIONAL: After unlock, pressing Enter on empty input does nothing.
+
+      // ----- small easter egg: when unlock, automatically press heart once? 
+      // No, user must press heart button manually as requested.
+
+    })();
+  </script>
+</body>
+</html>
